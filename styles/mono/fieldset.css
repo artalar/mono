@@ -1,4 +1,1 @@
-fieldset.mono,
-.mono-all fieldset {
-  border: 0.2rem solid var(--mono-main);
-}
+fieldset.mono, .mono-all fieldset { min-width: 0; margin: 1rem 0; padding: 1.25rem; border: 1px solid var(--mono-main); }

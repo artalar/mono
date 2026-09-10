@@ -61,7 +61,7 @@ Storybook is deployed directly by Vercel through the repository integration.
 
 ## Storybook information architecture
 
-- `Overview/Home` keeps the original landing page as the entry point.
+- `Overview/Home` presents the interactive component specimen as the entry point.
 - `Components/*` contains one or more stories for every MONO style part.
 - Storybook preview applies `mono-all` and default brand variables on the iframe `body`.
 

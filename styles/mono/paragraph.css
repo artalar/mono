@@ -1,6 +1,1 @@
-p.mono:before,
-.mono-all p:before {
-  content: " ";
-  width: 1.5rem;
-  display: inline-block;
-}
+p.mono, .mono-all p { margin: 0 0 1.25rem; }

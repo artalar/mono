@@ -1,25 +1,16 @@
-/* Copied from the origin (https://github.com/artalar/mono) for fast interaction and fixing. Reatom docs is a good playground form mono. */
-
-.mono-all,
-.mono,
-.mono-all *,
-.mono:before,
-.mono-all *:before,
-.mono:after,
-.mono-all *:after {
-  color: var(--mono-main, #111111);
-  background-color: var(--mono-back, #eeeeee);
-  font-family: "Roboto Mono", monospace;
-  line-height: 2.5rem;
-  font-size: 1.2rem;
-  box-sizing: border-box;
-
+:root { --mono-main: #111111; --mono-back: #eeeeee; }
+.mono-all, .mono {
+  color: var(--mono-main);
+  background: var(--mono-back);
+  font-family: "Roboto Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 1rem;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
-
-.mono::selection,
-.mono-all *::selection {
-  color: var(--mono-back);
-  background-color: var(--mono-main);
-}
+.mono, .mono-all *, .mono::before, .mono::after,
+.mono-all *::before, .mono-all *::after { box-sizing: border-box; }
+.mono-all :is(button, input, select, textarea) { font: inherit; color: inherit; }
+.mono::selection, .mono-all ::selection { color: var(--mono-back); background: var(--mono-main); }
+.mono:focus-visible, .mono-all :focus-visible { outline: 2px solid var(--mono-main); outline-offset: 5px; }
+.mono-all :is(input, button):disabled, .mono:disabled { opacity: .4; cursor: not-allowed; }
+.mono-all label:has(input) { cursor: pointer; }

@@ -1,262 +1,64 @@
-<!-- Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum. -->
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mono</title>
+    <meta name="description" content="MONO — a monotone CSS framework for semantic HTML. Strong forms. Two colors. Just the essentials." />
+    <title>mono — form follows meaning</title>
   </head>
   <body class="mono-all">
-    <aside>
-      <nav>
-        <ul>
-          <li>
-            <a href="/">Home</a>
-          </li>
-          <li>
-            <a href="https://github.com/artalar/mono" target="_blank">Github</a>
-          </li>
-          <li>
-            <a href="/404.html">404</a>
-          </li>
-        </ul>
+    <div id="specimen">
+      <nav aria-label="Main navigation">
+        <a href="/" aria-label="Home">m<span aria-hidden="true">↗</span></a>
+        <span>SEMANTIC HTML. DISTINCT CHARACTER.</span>
+        <a href="#components">Components <span aria-hidden="true">↓</span></a>
+        <a href="https://github.com/artalar/mono" target="_blank" rel="noreferrer">Github <span aria-hidden="true">↗</span></a>
       </nav>
-    </aside>
-    <main>
-      <h1>mono - Brutalism in UI</h1>
-      <input id="colorpicker-back" type="color" />
-      <label>
-        <input
-          id="colorpicker-sync"
-          type="checkbox"
-          title="sync colors"
-          checked
-        />
-        sync</label
-      >
-      <input id="colorpicker-main" type="color" />
-      <br />
-      <span
-        ><button id="colormix" style="width: 7rem">mix</button>
-        <button id="colorinvert" style="width: 7rem">invert</button>
-        <button id="colorreset" style="width: 7rem">reset</button></span
-      >
-      <section>
-        <header>
-          <h2 id="blockquote">Blockquote</h2>
+      <main>
+        <header id="introduction">
+          <div>
+            <p>MONOTONE CSS FRAMEWORK <span>— V1.0.3</span></p>
+            <h1 aria-label="mono - Brutalism in UI">mono<span aria-hidden="true">.</span></h1>
+            <h2>Form follows meaning.</h2>
+            <p>A little brutal. Entirely semantic.<br />Expressive components for the classic web.<br />Two colors. No component classes. Just HTML.</p>
+            <a href="#components">Explore the elements <span aria-hidden="true">↘</span></a>
+          </div>
+          <div id="form-study" aria-hidden="true"><div></div><span>FIG. 01 / LESS, BUT DISTINCT.</span></div>
         </header>
-        <blockquote>
-          <p>
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry.<br />Lorem Ipsum has been the industry's standard dummy
-            text ever since the 1500s.
-          </p>
-        </blockquote>
-        <blockquote><p>blockquote?</p></blockquote>
-        <blockquote>
-          <p>
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has been the industry's standard dummy text
-            ever since the 1500s
-          </p>
-        </blockquote>
-      </section>
-      <section>
-        <header>
-          <h2 id="bold">Bold</h2>
-        </header>
-        <span>Some text to <b>demonstrate</b> bold higlight.</span>
-      </section>
-      <section>
-        <header>
-          <h2 id="button">Button</h2>
-        </header>
-        <button>Cancel</button>
-        <button>Ok</button>
-      </section>
-      <section>
-        <header>
-          <h2 id="checkbox">Checkbox</h2>
-        </header>
-        <input type="checkbox" checked /> Banana
-        <br />
-        <input type="checkbox" checked /> Blueberry
-        <br />
-        <input type="checkbox" /> Orange
-      </section>
-      <section>
-        <header>
-          <h2 id="code">Code</h2>
-        </header>
-        <span
-          >I want to show you the "css-lock" code:
-          <code>font-size: calc(0.4vw + 0.6em);</code></span
-        >
-      </section>
-      <section>
-        <header>
-          <h2 id="details">Details</h2>
-        </header>
-        Here the accordion / spoiler example.
-        <details>
-          <summary>Summary</summary>
-          This is <code>details</code> internals, which you can see after click
-          on <code>summary</code>
-        </details>
-      </section>
-      <section>
-        <header>
-          <h2 id="heading">Heading</h2>
-        </header>
-        <h3>Some title for h3</h3>
-        <h4>Some title for h4</h4>
-      </section>
-      <section>
-        <header>
-          <h2 id="link">Link</h2>
-        </header>
-        In this text <a href="/">Try to go to somewhere</a> for some reason. And
-        <a href="/">this is another</a> example.
-      </section>
-      <section>
-        <header>
-          <h2 id="paragraph">Paragraph</h2>
-        </header>
-        <p>
-          Lorem Ipsum is simply dummy text of the printing and typesetting
-          industry. Lorem Ipsum has been the industry's standard dummy text ever
-          since the 1500s, when an unknown printer took a galley of type and
-          scrambled it to make a type specimen book.
-        </p>
-        <p>
-          It has survived not only five centuries, but also the leap into
-          electronic typesetting, remaining essentially unchanged.
-        </p>
-      </section>
-      <section>
-        <header>
-          <h2 id="pre">Preformat</h2>
-        </header>
-        <span>I want to show you this sandbox code:</span>
-        <pre>
-html {
-  <code>font-size: calc(0.3vw + 0.7em);</code>
-  font-family: monospace;
-  line-height: 1.5rem;
-}
-</pre>
-      </section>
-      <section>
-        <header id="radio">
-          <h2>Radio buttons</h2>
-        </header>
-        <fieldset>
-          <legend>Radios</legend>
-          <label>
-            <input type="radio" name="radio" checked />
-            <span>Radio button with label</span>
-          </label>
-          <br />
-          <label>
-            <input type="radio" name="radio" />
-            <span
-              >Something Lorem, ipsum dolor sit amet consectetur adipisicing
-              elit. Culpa, cum quas temporibus excepturi. Lorem, ipsum
-              dolor.</span
-            >
-          </label>
-          <br />
-          <input type="radio" name="radio" id="example-first" />
-          <label for="example-first">Without wrapping to label</label>
-          <br />
-          <input type="radio" name="radio" id="example-second" />
-          <label for="example-second"
-            ><span
-              >Something Lorem ipsum dolor sit amet consectetur, adipisicing
-              elit. Vel excepturi quae rerum beatae eos tempore esse tenetur ad
-              dicta sint nostrum rem ullam laboriosam quasi, nisi ipsa? Sunt,
-              aut animi. Suscipit accusamus illum ipsam saepe nemo aperiam
-              iure?</span
-            ></label
-          >
-        </fieldset>
-      </section>
-      <section>
-        <header>
-          <h2 id="range">Range input</h2>
-        </header>
-        <input type="range" name="range" />
-      </section>
-      <section>
-        <header>
-          <h2 id="strong">Strong</h2>
-        </header>
-        <span>Some text to <strong>demonstrate</strong> bold higlight.</span>
-      </section>
-      <section>
-        <header>
-          <h2 id="Ul">Unordered List</h2>
-        </header>
-        <ul>
-          <li>Lorem Ipsum</li>
-          <li>
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has been the industry's standard dummy text
-            ever since the 1500s, when an unknown printer took a galley of type
-            and scrambled it to make a type specimen book. It has survived not
-            only five centuries, but also the leap into electronic typesetting,
-            remaining essentially unchanged.
-          </li>
-          <li>
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry.
-          </li>
-          <li>
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry.<br />Lorem Ipsum has been the industry's standard dummy
-            text ever since the 1500s.
-          </li>
-        </ul>
-      </section>
-      <section>
-        <header>
-          <h2 id="table">Table</h2>
-        </header>
-        <table>
-          <thead>
-            <tr>
-              <th>One</th>
-              <th>Two</th>
-              <th>Thre</th>
-            </tr>
-          </thead>
-          <tr>
-            <th>1</th>
-            <th>2</th>
-            <th>3</th>
-          </tr>
-          <tr>
-            <th>10</th>
-            <th>20</th>
-            <th>30</th>
-          </tr>
-          <tr>
-            <th>100</th>
-            <th>200</th>
-            <th>300</th>
-          </tr>
-          <tr>
-            <th>1000</th>
-            <th>2000</th>
-            <th>3000</th>
-          </tr>
-        </table>
-      </section>
-      <footer>
-        <a href="https://t.me/artalar" target="_blank">@artalar</a>
-      </footer>
-    </main>
+        <section id="palette" aria-label="Theme playground">
+          <div><b>Make it yours.</b><small>Two colors. A different point of view.</small></div>
+          <label><input id="colorpicker-back" type="color" aria-label="Background color" /><span>Paper</span></label>
+          <label><input id="colorpicker-main" type="color" aria-label="Foreground color" /><span>Ink</span></label>
+          <label><input id="colorpicker-sync" type="checkbox" title="sync colors" checked />sync</label>
+          <div><button id="colormix">mix <span aria-hidden="true">↗</span></button><button id="colorinvert">invert <span aria-hidden="true">⇄</span></button><button id="colorreset">reset</button></div>
+        </section>
+        <div id="catalog-heading"><h2 id="components">The elements</h2><span>01—15 / NATIVE BY DESIGN</span></div>
+        <div id="catalog">
+          <section><header><span>01 / TYPE</span><code>h1 — h6</code></header><h2 id="heading">A clear hierarchy.</h2><h3>Less noise. More signal.</h3><h4>Every detail has a purpose.</h4><p>Good typography does the heavy lifting.</p></section>
+          <section><header><span>02 / ACTION</span><code>button</code></header><h2 id="button">A satisfying click.</h2><p>Decisive shapes. A little dimension.</p><div><button type="button">Continue <span aria-hidden="true">↗</span></button><button type="button">Cancel</button></div><button type="button" disabled>Unavailable</button></section>
+          <section><header><span>03 / QUOTE</span><code>blockquote</code></header><blockquote id="blockquote"><p>“Give the essential a strong shape. Give everything else room to breathe.”</p><cite>— The MONO approach</cite></blockquote></section>
+          <section><header><span>04 / MULTIPLE CHOICE</span><code>checkbox</code></header><h2 id="checkbox">Pick your essentials.</h2><label><input type="checkbox" checked />Thoughtful typography</label><label><input type="checkbox" checked />Room to breathe</label><label><input type="checkbox" />A little more decoration</label></section>
+          <section><header><span>05 / SINGLE CHOICE</span><code>radio</code></header><fieldset id="radio"><legend>Your preferred pace</legend><label><input type="radio" name="radio" checked />Slow &amp; considered</label><label><input type="radio" name="radio" />Steady &amp; deliberate</label><label><input type="radio" name="radio" />Full speed ahead</label></fieldset></section>
+          <section><header><span>06 / DISCLOSURE</span><code>details</code></header><h2 id="details">Room for the details.</h2><details><summary>What is MONO?</summary><p>A small CSS framework that gives semantic HTML a distinct, monochrome personality.</p></details><details><summary>Do I need component classes?</summary><p>No. Add <code>mono-all</code> to your root, or opt in on individual elements with <code>mono</code>.</p></details></section>
+          <section><header><span>07 / INLINE CODE</span><code>code</code></header><h2 id="code">Speak the web.</h2><p>Start with <code>&lt;body class="mono-all"&gt;</code>. The rest is plain, meaningful HTML.</p><p>Change <code>--mono-main</code> and <code>--mono-back</code> to make it your own.</p></section>
+          <section><header><span>08 / CODE BLOCK</span><code>pre</code></header><pre id="pre"><code>/* Your entire theme. */
+:root {
+  --mono-main: #111111;
+  --mono-back: #eeeeee;
+}</code></pre></section>
+          <section><header><span>09 / RANGE</span><code>input</code></header><h2 id="range">Find your balance.</h2><label for="range-example">A little less. A little more.</label><input id="range-example" type="range" name="range" value="50" /><div id="range-labels"><span>LESS</span><span>MORE</span></div></section>
+          <section><header><span>10 / LINK</span><code>a</code></header><h2 id="link">An open invitation.</h2><p>Links should look like links.<br /><a href="https://github.com/artalar/mono">Take a look at the source ↗</a></p><p>Or <a href="#introduction">head back to the beginning ↑</a>.</p></section>
+          <section><header><span>11 / EMPHASIS</span><code>b</code></header><h2 id="bold">Weight with intention.</h2><p>A quiet sentence with a <b>confident idea</b>. A shift in weight is sometimes all you need.</p></section>
+          <section><header><span>12 / IMPORTANCE</span><code>strong</code></header><h2 id="strong">Make a point.</h2><p>When something matters, <strong>give it a little emphasis</strong>. No extra colors required.</p></section>
+          <section><header><span>13 / BODY COPY</span><code>p</code></header><h2 id="paragraph">Built to be read.</h2><p>The web started with words. MONO keeps them at the center, with comfortable spacing and a rhythm that lets your ideas unfold.</p><p>For personal sites, documentation, and things worth writing down.</p></section>
+          <section><header><span>14 / LIST</span><code>ul</code></header><h2 id="Ul">The short list.</h2><ul><li>Use meaningful HTML.</li><li>Let the content lead.</li><li>Communicate through form.</li><li>Leave room for individuality.</li></ul></section>
+          <section><header><span>15 / DATA</span><code>table</code></header><table id="table"><caption>A small system of essentials.</caption><thead><tr><th scope="col">Element</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>Typography</td><td>Hierarchy</td></tr><tr><td>Space</td><td>Rhythm</td></tr><tr><td>Shape</td><td>Meaning</td></tr><tr><td>You</td><td>Character</td></tr></tbody></table></section>
+        </div>
+        <section id="get-started"><div><span>LESS SETUP. MORE MAKING.</span><h2>Your HTML. A new character.</h2></div><code>npm i @artalar/mono</code></section>
+        <footer><span>mono. <span>A framework with a point of view.</span></span><a href="/404.html">404</a><a href="https://t.me/artalar" target="_blank" rel="noreferrer">Made by @artalar ↗</a></footer>
+      </main>
+    </div>
     <script type="module" src="/main.js"></script>
   </body>
 </html>

@@ -1,7 +1,3 @@
-td.mono,
-.mono-all td,
-th.mono,
-.mono-all th {
-  border-top: 0.5rem solid var(--mono-main);
-  padding: 0 1rem;
-}
+:is(td, th).mono, .mono-all :is(td, th) { border-bottom: 1px solid var(--mono-main); padding: .75rem 1rem; }
+th.mono, .mono-all th { font-weight: 600; }
+.mono-all thead th, thead.mono th { color: var(--mono-back); background: var(--mono-main); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }

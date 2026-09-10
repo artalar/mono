@@ -1,36 +1,4 @@
-input[type="color"].mono,
-.mono-all input[type="color"] {
-  position: relative;
-  outline: none;
-  height: 2.5rem;
-}
-input[type="color"].mono:focus:after,
-.mono-all input[type="color"]:focus:after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: calc(100% + 0.6rem);
-  height: calc(100% + 0.6rem);
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0 3px,
-    var(--mono-main) 3px 5px
-  );
-  clip-path: polygon(
-    calc(100% - 0.5rem) 0.25rem,
-    calc(100% - 0.5rem) calc(100% - 0.5rem),
-    0.25rem calc(100% - 0.5rem),
-    0.25rem 100%,
-    100% 100%,
-    100% 0.25rem
-  );
-}
-input[type="color"].mono:active:after,
-.mono-all input[type="color"]:active:after {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0 3px,
-    var(--mono-main) 3px 7px
-  );
-}
+input[type="color"].mono, .mono-all input[type="color"] { appearance: none; -webkit-appearance: none; width: 2.75rem; height: 2.75rem; padding: 4px; border: 1px solid var(--mono-main); border-radius: 0; background: var(--mono-back); cursor: pointer; }
+input[type="color"].mono::-webkit-color-swatch-wrapper, .mono-all input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"].mono::-webkit-color-swatch, .mono-all input[type="color"]::-webkit-color-swatch { border: 0; }
+input[type="color"].mono::-moz-color-swatch, .mono-all input[type="color"]::-moz-color-swatch { border: 0; }
