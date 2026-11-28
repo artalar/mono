@@ -1,9 +1,7 @@
-import { colord, extend } from "colord";
-import a11yPlugin from "colord/plugins/a11y";
+import { colord } from "colord";
+import { contrast } from "./contrast.js";
 import "./sandbox.css";
 import "./mono.css";
-
-extend([a11yPlugin]);
 
 const DEFAULT_MAIN = "#111111";
 const DEFAULT_BACK = "#eeeeee";
@@ -94,17 +92,6 @@ function toDefault() {
   window.matchMedia(MEDIA_DARK).matches
     ? changeWebsiteTheme(DEFAULT_BACK, DEFAULT_MAIN)
     : changeWebsiteTheme(DEFAULT_MAIN, DEFAULT_BACK);
-}
-
-function contrast(color) {
-  const isLight = color.isLight();
-  let oposite = color;
-  let i = 0;
-  while (oposite.contrast(color) < 4.5) {
-    oposite = isLight ? oposite.darken(0.2) : oposite.lighten(0.2);
-    if (i++ > 10) break;
-  }
-  return oposite;
 }
 
 function random(n, min = 0) {

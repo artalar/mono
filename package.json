@@ -9,25 +9,26 @@
   "scripts": {
     "dev": "vite",
     "build:css": "node scripts/build-css.mjs",
-    "test": "vitest run --project=storybook",
+    "test": "npm run test:unit && vitest run --project=storybook",
     "test:watch": "vitest --project=storybook",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test:unit": "node --test tests/*.test.js"
   },
   "devDependencies": {
-    "vite": "^2.8.4",
-    "storybook": "^10.2.12",
-    "@storybook/html-vite": "^10.2.12",
-    "@storybook/addon-vitest": "^10.2.12",
-    "@storybook/addon-a11y": "^10.2.12",
-    "@storybook/addon-docs": "^10.2.12",
-    "vitest": "^4.0.18",
-    "playwright": "^1.58.2",
-    "@vitest/browser-playwright": "^4.0.18",
-    "@vitest/coverage-v8": "^4.0.18"
+    "vite": "^8.4.0",
+    "storybook": "^10.6.9",
+    "@storybook/html-vite": "^10.6.9",
+    "@storybook/addon-vitest": "^10.6.9",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "vitest": "^5.1.2",
+    "playwright": "^1.65.1",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2"
   },
   "dependencies": {
-    "colord": "^2.9.2"
+    "colord": "^2.14.1"
   },
   "engines": {
     "node": "24.x"
@@ -39,5 +40,6 @@
   "repository": "https://github.com/artalar/mono",
   "license": "MIT",
   "bugs": "https://github.com/artalar/mono/issues",
-  "homepage": "https://monocss.vercel.app"
+  "homepage": "https://monocss.vercel.app",
+  "type": "module"
 }

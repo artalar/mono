@@ -46,7 +46,9 @@ Use `--mono-main` and `--mono-back` css variables. The [Storybook showcase](http
 - `npm run build:css` rebuilds `mono.css` from the component styles.
 - `npm run storybook` starts the showcase and component catalog.
 - `npm run build-storybook` builds the static Storybook site.
-- `npm run test` runs Storybook interaction and accessibility tests in Vitest.
+- `npm run test` runs color unit tests, then Storybook interaction and accessibility tests in Vitest.
+- `npm run test:unit` checks readable theme colors, including grays and an RGB sample grid.
+- `npx playwright install chromium` installs the browser required by Storybook tests.
 - `npm run test:watch` runs Storybook tests in watch mode.
 
 ## Storybook deployment
