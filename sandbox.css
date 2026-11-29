@@ -14,7 +14,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
 #introduction h1 { grid-column: 1 / -1; font: 900 clamp(7rem, 17vw, 17rem)/.8 Arial, Helvetica, sans-serif; letter-spacing: -.095em; margin: .12em 0 .16em -.055em; }
 #introduction h2 { border: 0; padding: 0; margin: 0; font-size: clamp(1.8rem, 3.3vw, 3.5rem); max-width: 9ch; }
 #introduction > div > p:not(:first-child) { font-size: clamp(.95rem, 1.25vw, 1.14rem); line-height: 1.55; margin: 0; }
-#introduction a { grid-column: 1 / -1; justify-self: start; margin-top: 1rem; padding: .85rem 1.2rem; border: 2px solid; text-decoration: none; font-size: .8rem; font-weight: 700; }
+#intro-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+#introduction a { padding: .85rem 1.2rem; border: 2px solid; text-decoration: none; font-size: .8rem; font-weight: 700; }
+#intro-actions a:not(:first-child) { border-color: transparent; padding-inline: .25rem; text-decoration: underline; text-underline-offset: .25em; }
 #introduction a:hover { background: var(--mono-main); color: var(--mono-back); }
 #form-study { display: flex; flex-direction: column; justify-content: space-between; border: 2px solid; padding: 1.5rem; gap: 1.5rem; }
 #form-study > div { position: relative; width: 100%; aspect-ratio: 1; background: var(--mono-main); overflow: hidden; }
@@ -140,3 +142,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
 
 #specimen > nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 #introduction a:active { outline: 2px dashed var(--mono-main); outline-offset: 4px; }
+
+/* The manual uses the same semantic components as the specimen. */
+#documentation { padding-bottom: 4rem; border-top: 3px solid; }
+#documentation > header { padding: 3rem 0 1.5rem; }
+#documentation > header > span { font: .7rem var(--mono-typewriter); letter-spacing: .06em; }
+#documentation > header h2 { margin: 1rem 0; padding: 0; border: 0; font-size: clamp(2.5rem, 5vw, 5rem); }
+#documentation > nav { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding-bottom: 2rem; border-bottom: 1px solid; font-size: .85rem; }
+#documentation > section { max-width: 52rem; padding-top: 1rem; }
+#documentation h3 { margin-top: 2.5rem; font-size: 2rem; }
+#documentation h4 { margin-top: 2rem; }
+#documentation p, #documentation li, #documentation dd { max-width: 72ch; }
+#documentation pre { max-width: 100%; }

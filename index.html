@@ -22,7 +22,13 @@
             <h1 aria-label="mono">mono<span aria-hidden="true">.</span></h1>
             <h2>Form follows meaning.</h2>
             <p>A little brutal. Entirely semantic.<br />Expressive components for the classic web.<br />Two colors. No component classes. Just HTML.</p>
-            <a href="#components">Explore the elements <span aria-hidden="true">↘</span></a>
+            <nav id="intro-actions" aria-label="Explore MONO">
+              <a href="#components">Explore the elements <span aria-hidden="true">↘</span></a>
+              <a href="#palette">Make it yours <span aria-hidden="true">↓</span></a>
+              <a href="#motivation">Motivation <span aria-hidden="true">↓</span></a>
+              <a href="#usage">Usage <span aria-hidden="true">↓</span></a>
+              <a href="#customization">Customization <span aria-hidden="true">↓</span></a>
+            </nav>
           </div>
           <div id="form-study" aria-hidden="true"><div></div><span>FIG. 01 / FORM IS THE LANGUAGE.</span></div>
         </header>
@@ -64,7 +70,19 @@
           <section><header><span>15 / DATA</span><code>table</code></header><table id="table"><caption>A small system of essentials.</caption><thead><tr><th scope="col">Element</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>Typography</td><td>Hierarchy</td></tr><tr><td>Space</td><td>Rhythm</td></tr><tr><td>Shape</td><td>Meaning</td></tr><tr><td>You</td><td>Character</td></tr></tbody></table></section>
         </div>
         <section id="get-started"><div><span>LESS SETUP. MORE MAKING.</span><h2>Your HTML. A new character.</h2></div><code>npm i @artalar/mono</code></section>
-        <footer><span>mono. <span>A framework with a point of view.</span></span><a href="https://github.com/artalar/mono#usage">Documentation ↗</a><a href="https://t.me/artalar" target="_blank" rel="noreferrer">Made by @artalar ↗</a></footer>
+        <section id="documentation" aria-labelledby="documentation-title">
+          <header><span>THE MANUAL / FROM THE README</span><h2 id="documentation-title">Put MONO to work.</h2><p>Installation, customization, and everything you need to build with MONO.</p></header>
+          <nav aria-label="Documentation sections"><a href="#installation">Install</a><a href="#usage">Use</a><a href="#customization">Customize</a></nav>
+          <section id="motivation"><h3>Motivation and goals</h3><p>MONO is made for document and blog sites—the classic web.</p><ul><li>Communicate through forms rather than colors for a more obvious, accessible interface.</li><li>Give your site a unique design with room for individuality.</li><li>Apply any colors you need for branding.</li><li>Use semantic selectors without component classes, embracing the native platform and accessibility.</li></ul></section>
+          <section id="installation"><h3>Installation</h3><p>Install the package:</p><pre><code>npm i @artalar/mono</code></pre><p>Or add the stylesheet directly to your HTML:</p><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@artalar/mono/mono.css"&gt;</code></pre></section>
+          <section id="usage"><h3>Usage</h3><h4>Set up a documentation site</h4><p>Choose one of two approaches. The first is the simplest:</p><ol><li>Add <code>mono-all</code> to your root <code>body</code> element and write semantic HTML.</li><li>Add <code>mono</code> to the individual semantic elements you want to style.</li></ol><h4>Start from a template</h4><p>Create an HTML file using <a href="https://github.com/artalar/mono/blob/main/404.html">the example template</a>. Paste your content, such as Markdown generator output, into the <code>main</code> element. Adapt the navigation and footer to your site.</p></section>
+          <section id="customization"><h3>Customization</h3><h4>Change colors</h4><p>Set <code>--mono-main</code> for the foreground and <code>--mono-back</code> for the background. Try combinations in the <a href="#palette">live playground</a>.</p><pre><code>:root {
+  --mono-main: #111111;
+  --mono-back: #eeeeee;
+}</code></pre><h4>Typography</h4><p>MONO pairs a sans-serif reading face with bold upright quotations and monospace code. This showcase uses a serif accent for its typography specimen. Override these variables to customize the roles:</p><ul><li><code>--mono-sans</code> — body text and headings.</li><li><code>--mono-serif</code> — the serif accent.</li><li><code>--mono-typewriter</code> — code and technical labels.</li></ul><p>The defaults use local system fonts, with no font downloads required.</p></section>
+          <section id="inspiration"><h3>Inspiration</h3><ul><li><a href="https://every-layout.dev/">Every Layout</a></li><li><a href="https://yegor256.github.io/tacit/">Tacit</a></li><li><a href="https://codehipsters.com/">Code Hipsters</a></li></ul></section>
+        </section>
+        <footer><span>mono. <span>A framework with a point of view.</span></span><a href="#documentation">Documentation ↑</a><a href="https://t.me/artalar" target="_blank" rel="noreferrer">Made by @artalar ↗</a></footer>
       </main>
     </div>
     <script type="module" src="/main.js"></script>
