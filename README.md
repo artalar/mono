@@ -41,12 +41,17 @@ Create html file and fill it like [this](https://github.com/artalar/mono/blob/ma
 
 Use `--mono-main` and `--mono-back` css variables. The [Storybook showcase](https://monocss.vercel.app) includes examples you can use to test combinations.
 
+### Typography
+
+MONO pairs a sans-serif reading face with bold upright quotations and monospace code. The showcase uses a serif accent for its typography specimen. Override `--mono-sans`, `--mono-serif`, and `--mono-typewriter` to customize these roles. The defaults use local system fonts, with no font downloads required.
+
 ## Development
 
 - `npm run build:css` rebuilds `mono.css` from the component styles.
 - `npm run storybook` starts the showcase and component catalog.
 - `npm run build-storybook` builds the static Storybook site.
-- `npm run test` runs color unit tests, then Storybook interaction and accessibility tests in Vitest.
+- `npm run test` runs color unit tests, browser state checks, and Storybook interaction and accessibility tests in Vitest.
+- `npm run test:states` verifies visible hover, press, keyboard focus, and disabled states with real Chromium input in both opt-in modes and light/dark palettes. It also checks the range thumb’s focus ring and native arrow-key adjustment.
 - `npm run test:unit` checks readable theme colors, including grays and an RGB sample grid.
 - `npx playwright install chromium` installs the browser required by Storybook tests.
 - `npm run test:watch` runs Storybook tests in watch mode.

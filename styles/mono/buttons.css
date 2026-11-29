@@ -1,14 +1,14 @@
 button.mono, .mono-all button {
   position: relative; display: inline-flex; justify-content: center; align-items: center;
-  gap: .75rem; min-height: 2.75rem; padding: .55rem 1.15rem;
-  border: 1px solid var(--mono-main); border-radius: 0;
+  gap: .75rem; min-height: 3rem; padding: .55rem 1.15rem;
+  border: 2px solid var(--mono-main); border-radius: 0;
   color: var(--mono-main); background: var(--mono-back); font: inherit; font-weight: 600;
-  box-shadow: 3px 3px 0 var(--mono-main); cursor: pointer;
+  box-shadow: 4px 4px 0 var(--mono-main); cursor: pointer;
   transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease, color 120ms ease;
 }
 button.mono + button.mono, .mono-all button + button { margin-left: .65rem; }
 button.mono:hover:not(:disabled), .mono-all button:hover:not(:disabled) {
-  color: var(--mono-back); background: var(--mono-main); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--mono-main);
+  color: var(--mono-back); background: var(--mono-main); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--mono-main);
 }
-button.mono:active:not(:disabled), .mono-all button:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+button.mono:active:not(:disabled), .mono-all button:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { button.mono, .mono-all button { transition: none; } }

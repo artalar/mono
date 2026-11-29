@@ -1,8 +1,14 @@
-:root { --mono-main: #111111; --mono-back: #eeeeee; }
+:root {
+  --mono-main: #111111;
+  --mono-back: #eeeeee;
+  --mono-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono-serif: Baskerville, Georgia, "Times New Roman", serif;
+  --mono-typewriter: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
 .mono-all, .mono {
   color: var(--mono-main);
   background: var(--mono-back);
-  font-family: "Roboto Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: var(--mono-sans);
   font-size: 1rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;

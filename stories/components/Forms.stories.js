@@ -62,6 +62,9 @@ export const InputRange = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const rangeInput = canvas.getByLabelText("Contrast");
+    rangeInput.focus();
+    await expect(rangeInput).toHaveFocus();
+    // Native arrow-key adjustment is covered by tests/browser/interactive-states.test.js.
     rangeInput.value = "80";
     rangeInput.dispatchEvent(new Event("input", { bubbles: true }));
     await expect(rangeInput.value).toBe("80");
@@ -106,4 +109,18 @@ export const Legend = {
         <p>Legend text keeps groups understandable.</p>
       </fieldset>
     `)
+};
+
+export const DisabledControls = {
+  render: () => renderForms(`
+    <div class="component-column">
+      <label><input type="checkbox" disabled />Unavailable option</label>
+      <label><input type="checkbox" checked disabled />Selected, unavailable option</label>
+      <label><input type="radio" disabled />Unavailable choice</label>
+      <label><input type="radio" checked disabled />Selected, unavailable choice</label>
+      <label>Unavailable range <input type="range" value="50" disabled /></label>
+      <label>Unavailable color <input type="color" value="#111111" disabled /></label>
+      <button disabled>Unavailable action</button>
+    </div>
+  `)
 };

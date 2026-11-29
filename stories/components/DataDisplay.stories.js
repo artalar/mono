@@ -68,3 +68,17 @@ export const TableCells = {
       </table>
     `)
 };
+
+export const NestedAndOrderedLists = {
+  render: () => renderDataDisplay(`
+    <ul>
+      <li>Start with meaningful HTML.
+        <ul><li>Keep native semantics.</li><li>Make room for longer text that wraps onto another line without losing its place in the list.</li></ul>
+      </li>
+      <li>Give the essentials a strong shape.</li>
+      <li>Make it your own.</li>
+    </ul>
+    <ol start="3"><li>Choose your ink.</li><li>Choose your paper.</li><li value="10">Publish something worth reading.</li></ol>
+    <ol reversed><li>Three.</li><li>Two.</li><li>One.</li></ol>
+  `)
+};

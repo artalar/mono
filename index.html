@@ -19,13 +19,18 @@
         <header id="introduction">
           <div>
             <p>MONOTONE CSS FRAMEWORK <span>— V1.0.3</span></p>
-            <h1 aria-label="mono - Brutalism in UI">mono<span aria-hidden="true">.</span></h1>
+            <h1 aria-label="mono">mono<span aria-hidden="true">.</span></h1>
             <h2>Form follows meaning.</h2>
             <p>A little brutal. Entirely semantic.<br />Expressive components for the classic web.<br />Two colors. No component classes. Just HTML.</p>
             <a href="#components">Explore the elements <span aria-hidden="true">↘</span></a>
           </div>
-          <div id="form-study" aria-hidden="true"><div></div><span>FIG. 01 / LESS, BUT DISTINCT.</span></div>
+          <div id="form-study" aria-hidden="true"><div></div><span>FIG. 01 / FORM IS THE LANGUAGE.</span></div>
         </header>
+        <section id="principles" aria-label="The MONO principles">
+          <p><b>01</b> Semantic by nature.</p>
+          <p><b>02</b> Two colors. Any character.</p>
+          <p><b>03</b> Form before decoration.</p>
+        </section>
         <section id="palette" aria-label="Theme playground">
           <div><b>Make it yours.</b><small>Two colors. A different point of view.</small></div>
           <label><input id="colorpicker-back" type="color" aria-label="Background color" /><span>Paper</span></label>
@@ -37,10 +42,10 @@
         <div id="catalog">
           <section><header><span>01 / TYPE</span><code>h1 — h6</code></header><h2 id="heading">A clear hierarchy.</h2><h3>Less noise. More signal.</h3><h4>Every detail has a purpose.</h4><p>Good typography does the heavy lifting.</p></section>
           <section><header><span>02 / ACTION</span><code>button</code></header><h2 id="button">A satisfying click.</h2><p>Decisive shapes. A little dimension.</p><div><button type="button">Continue <span aria-hidden="true">↗</span></button><button type="button">Cancel</button></div><button type="button" disabled>Unavailable</button></section>
-          <section><header><span>03 / QUOTE</span><code>blockquote</code></header><blockquote id="blockquote"><p>“Give the essential a strong shape. Give everything else room to breathe.”</p><cite>— The MONO approach</cite></blockquote></section>
-          <section><header><span>04 / MULTIPLE CHOICE</span><code>checkbox</code></header><h2 id="checkbox">Pick your essentials.</h2><label><input type="checkbox" checked />Thoughtful typography</label><label><input type="checkbox" checked />Room to breathe</label><label><input type="checkbox" />A little more decoration</label></section>
-          <section><header><span>05 / SINGLE CHOICE</span><code>radio</code></header><fieldset id="radio"><legend>Your preferred pace</legend><label><input type="radio" name="radio" checked />Slow &amp; considered</label><label><input type="radio" name="radio" />Steady &amp; deliberate</label><label><input type="radio" name="radio" />Full speed ahead</label></fieldset></section>
-          <section><header><span>06 / DISCLOSURE</span><code>details</code></header><h2 id="details">Room for the details.</h2><details><summary>What is MONO?</summary><p>A small CSS framework that gives semantic HTML a distinct, monochrome personality.</p></details><details><summary>Do I need component classes?</summary><p>No. Add <code>mono-all</code> to your root, or opt in on individual elements with <code>mono</code>.</p></details></section>
+          <section><header><span>03 / MULTIPLE CHOICE</span><code>checkbox</code></header><h2 id="checkbox">Pick your essentials.</h2><label><input type="checkbox" checked />Thoughtful typography</label><label><input type="checkbox" checked />Room to breathe</label><label><input type="checkbox" />A little more decoration</label></section>
+          <section><header><span>04 / SINGLE CHOICE</span><code>radio</code></header><fieldset id="radio"><legend>Your preferred pace</legend><label><input type="radio" name="radio" checked />Slow &amp; considered</label><label><input type="radio" name="radio" />Steady &amp; deliberate</label><label><input type="radio" name="radio" />Full speed ahead</label></fieldset></section>
+          <section><header><span>05 / DISCLOSURE</span><code>details</code></header><h2 id="details">Room for the details.</h2><details><summary>What is MONO?</summary><p>A small CSS framework that gives semantic HTML a distinct, monochrome personality.</p></details><details><summary>Do I need component classes?</summary><p>No. Add <code>mono-all</code> to your root, or opt in on individual elements with <code>mono</code>.</p></details></section>
+          <section><header><span>06 / QUOTE</span><code>blockquote</code></header><blockquote id="blockquote"><p>“Give the essential a strong shape. Give everything else room to breathe.”</p><cite>— The MONO approach</cite></blockquote></section>
           <section><header><span>07 / INLINE CODE</span><code>code</code></header><h2 id="code">Speak the web.</h2><p>Start with <code>&lt;body class="mono-all"&gt;</code>. The rest is plain, meaningful HTML.</p><p>Change <code>--mono-main</code> and <code>--mono-back</code> to make it your own.</p></section>
           <section><header><span>08 / CODE BLOCK</span><code>pre</code></header><pre id="pre"><code>/* Your entire theme. */
 :root {
@@ -56,7 +61,7 @@
           <section><header><span>15 / DATA</span><code>table</code></header><table id="table"><caption>A small system of essentials.</caption><thead><tr><th scope="col">Element</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>Typography</td><td>Hierarchy</td></tr><tr><td>Space</td><td>Rhythm</td></tr><tr><td>Shape</td><td>Meaning</td></tr><tr><td>You</td><td>Character</td></tr></tbody></table></section>
         </div>
         <section id="get-started"><div><span>LESS SETUP. MORE MAKING.</span><h2>Your HTML. A new character.</h2></div><code>npm i @artalar/mono</code></section>
-        <footer><span>mono. <span>A framework with a point of view.</span></span><a href="/404.html">404</a><a href="https://t.me/artalar" target="_blank" rel="noreferrer">Made by @artalar ↗</a></footer>
+        <footer><span>mono. <span>A framework with a point of view.</span></span><a href="https://github.com/artalar/mono#usage">Documentation ↗</a><a href="https://t.me/artalar" target="_blank" rel="noreferrer">Made by @artalar ↗</a></footer>
       </main>
     </div>
     <script type="module" src="/main.js"></script>

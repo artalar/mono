@@ -1,3 +1,15 @@
-li.mono, .mono-all li { padding-left: .35rem; }
-li.mono + li.mono, .mono-all li + li { margin-top: .65rem; }
-ul.mono > li, .mono-all ul > li { list-style-type: square; }
+li.mono, .mono-all li { padding: .25rem 0 .25rem .6rem; }
+li.mono + li.mono, .mono-all li + li { margin-top: .6rem; }
+li.mono::marker, .mono-all li::marker { color: var(--mono-main); font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Keep native list semantics and ordered numbering; draw unordered markers
+   with the theme's two colors rather than a font-dependent symbol. */
+ul.mono > li, ul > li.mono, .mono-all ul > li { position: relative; }
+ul.mono > li::marker, ul > li.mono::marker, .mono-all ul > li::marker { content: ' '; }
+ul.mono > li::before, ul > li.mono::before, .mono-all ul > li::before {
+  content: ''; position: absolute; inset-inline-start: -1.2em;
+  top: .25rem; margin-top: .45em; width: .8em; height: .8em;
+  background: repeating-linear-gradient(135deg, var(--mono-main) 0 .13em, var(--mono-back) .13em .26em);
+}
+@media (forced-colors: active) {
+  ul.mono > li::before, ul > li.mono::before, .mono-all ul > li::before { background: CanvasText; }
+}

@@ -1,5 +1,28 @@
 input[type="range"].mono, .mono-all input[type="range"] { appearance: none; -webkit-appearance: none; display: inline-block; background: transparent; width: 20rem; max-width: 100%; height: 2.75rem; margin: 0; cursor: pointer; }
 input[type="range"].mono::-webkit-slider-runnable-track, .mono-all input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: var(--mono-main); }
 input[type="range"].mono::-moz-range-track, .mono-all input[type="range"]::-moz-range-track { height: 2px; background: var(--mono-main); }
-input[type="range"].mono::-webkit-slider-thumb, .mono-all input[type="range"]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 1rem; height: 1.5rem; margin-top: calc(1px - .75rem); border: 1px solid var(--mono-main); border-radius: 0; background: var(--mono-back); box-shadow: 3px 3px 0 var(--mono-main); }
-input[type="range"].mono::-moz-range-thumb, .mono-all input[type="range"]::-moz-range-thumb { width: 1rem; height: 1.5rem; border: 1px solid var(--mono-main); border-radius: 0; background: var(--mono-back); box-shadow: 3px 3px 0 var(--mono-main); }
+input[type="range"].mono::-webkit-slider-thumb, .mono-all input[type="range"]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 1.25rem; height: 1.5rem; margin-top: calc(1px - .75rem); border: 2px solid var(--mono-main); border-radius: 0; background: var(--mono-back); box-shadow: 4px 4px 0 var(--mono-main); transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease; }
+input[type="range"].mono::-moz-range-thumb, .mono-all input[type="range"]::-moz-range-thumb { width: 1.25rem; height: 1.5rem; border: 2px solid var(--mono-main); border-radius: 0; background: var(--mono-back); box-shadow: 4px 4px 0 var(--mono-main); transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease; }
+
+input[type="range"].mono:hover:not(:disabled)::-webkit-slider-thumb, .mono-all input[type="range"]:hover:not(:disabled)::-webkit-slider-thumb { background: var(--mono-main); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--mono-main); }
+
+input[type="range"].mono:focus-visible::-webkit-slider-thumb, .mono-all input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--mono-main); outline-offset: 5px; }
+
+input[type="range"].mono:active:not(:disabled)::-webkit-slider-thumb, .mono-all input[type="range"]:active:not(:disabled)::-webkit-slider-thumb { background: var(--mono-main); transform: translate(4px, 4px); box-shadow: none; }
+
+input[type="range"].mono:hover:not(:disabled)::-moz-range-thumb, .mono-all input[type="range"]:hover:not(:disabled)::-moz-range-thumb { background: var(--mono-main); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--mono-main); }
+
+input[type="range"].mono:focus-visible::-moz-range-thumb, .mono-all input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--mono-main); outline-offset: 5px; }
+
+input[type="range"].mono:active:not(:disabled)::-moz-range-thumb, .mono-all input[type="range"]:active:not(:disabled)::-moz-range-thumb { background: var(--mono-main); transform: translate(4px, 4px); box-shadow: none; }
+
+input[type="range"].mono:disabled, .mono-all input[type="range"]:disabled { cursor: not-allowed; }
+
+/* The thumb follows the button’s raised, hover, and pressed treatment.
+   Draw keyboard focus on the thumb instead of around the entire track. */
+input[type="range"].mono:focus-visible, .mono-all input[type="range"]:focus-visible { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  input[type="range"].mono::-webkit-slider-thumb, .mono-all input[type="range"]::-webkit-slider-thumb { transition: none; }
+  input[type="range"].mono::-moz-range-thumb, .mono-all input[type="range"]::-moz-range-thumb { transition: none; }
+}

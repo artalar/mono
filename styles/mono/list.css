@@ -1,1 +1,3 @@
-ul.mono, ol.mono, .mono-all :is(ul, ol) { padding-left: 1.25rem; }
+ul.mono, ol.mono, .mono-all :is(ul, ol) { padding-left: 2rem; }
+ol.mono, .mono-all ol { list-style-type: decimal-leading-zero; }
+.mono-all li > :is(ul, ol), li.mono > :is(ul, ol) { margin-top: .75rem; margin-bottom: 0; }

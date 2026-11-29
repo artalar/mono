@@ -1,7 +1,7 @@
 input[type="radio"].mono, .mono-all input[type="radio"] {
   appearance: none; -webkit-appearance: none; position: relative; display: inline-block;
   width: 1.25rem; height: 1.25rem; margin: 0 .55rem 0 0; vertical-align: -.25em;
-  border: 1px solid var(--mono-main); border-radius: 50%;
+  border: 2px solid var(--mono-main); border-radius: 50%;
   background: var(--mono-back); cursor: pointer;
 }
 input[type="radio"].mono::before, .mono-all input[type="radio"]::before {
@@ -10,3 +10,6 @@ input[type="radio"].mono::before, .mono-all input[type="radio"]::before {
 }
 input[type="radio"].mono:checked::before, .mono-all input[type="radio"]:checked::before { transform: scale(1); }
 input[type="radio"].mono:hover:not(:disabled), .mono-all input[type="radio"]:hover:not(:disabled) { box-shadow: 2px 2px 0 var(--mono-main); }
+
+input[type="radio"].mono:active:not(:disabled), .mono-all input[type="radio"]:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+input[type="radio"].mono:disabled, .mono-all input[type="radio"]:disabled { cursor: not-allowed; }

@@ -9,11 +9,12 @@
   "scripts": {
     "dev": "vite",
     "build:css": "node scripts/build-css.mjs",
-    "test": "npm run test:unit && vitest run --project=storybook",
+    "test": "npm run test:unit && npm run test:states && vitest run --project=storybook",
     "test:watch": "vitest --project=storybook",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "test:unit": "node --test tests/*.test.js"
+    "test:unit": "node --test tests/*.test.js",
+    "test:states": "node --test tests/browser/*.test.js"
   },
   "devDependencies": {
     "vite": "^8.4.0",

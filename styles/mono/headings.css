@@ -1,8 +1,8 @@
 :is(h1, h2, h3, h4, h5, h6).mono, .mono-all :is(h1, h2, h3, h4, h5, h6) {
-  line-height: 1.15; letter-spacing: -.055em; font-weight: 700; text-wrap: balance;
+  font-family: var(--mono-sans); line-height: 1.07; letter-spacing: -.05em; font-weight: 700; text-wrap: balance;
   margin: 2.5rem 0 1rem;
 }
-h1.mono, .mono-all h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
-h2.mono, .mono-all h2 { font-size: 2rem; border-top: 2px solid var(--mono-main); padding-top: .75rem; }
+h1.mono, .mono-all h1 { font-size: clamp(3rem, 7vw, 6.25rem); }
+h2.mono, .mono-all h2 { font-size: 2rem; border-top: 3px solid var(--mono-main); padding-top: .75rem; }
 h3.mono, .mono-all h3 { font-size: 1.5rem; }
 h4.mono, .mono-all h4 { font-size: 1.125rem; letter-spacing: -.025em; }

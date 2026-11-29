@@ -1,12 +1,17 @@
 input[type="checkbox"].mono, .mono-all input[type="checkbox"] {
   appearance: none; -webkit-appearance: none; position: relative; display: inline-block;
   width: 1.25rem; height: 1.25rem; margin: 0 .55rem 0 0; vertical-align: -.25em;
-  border: 1px solid var(--mono-main); border-radius: 0;
+  border: 2px solid var(--mono-main); border-radius: 0;
   background: var(--mono-back); cursor: pointer;
 }
 input[type="checkbox"].mono::before, .mono-all input[type="checkbox"]::before {
-  content: ""; position: absolute; inset: 3px; border-radius: 0;
-  background: var(--mono-main); transform: scale(0);
+  content: ""; position: absolute; width: 5px; height: 9px; left: 5px; top: 1px; border: solid var(--mono-back); border-width: 0 2px 2px 0;
+  background: transparent; transform: rotate(45deg) scale(0);
 }
-input[type="checkbox"].mono:checked::before, .mono-all input[type="checkbox"]:checked::before { transform: scale(1); }
+input[type="checkbox"].mono:checked::before, .mono-all input[type="checkbox"]:checked::before { transform: rotate(45deg) scale(1); }
 input[type="checkbox"].mono:hover:not(:disabled), .mono-all input[type="checkbox"]:hover:not(:disabled) { box-shadow: 2px 2px 0 var(--mono-main); }
+
+input[type="checkbox"].mono:checked, .mono-all input[type="checkbox"]:checked { background: var(--mono-main); }
+
+input[type="checkbox"].mono:active:not(:disabled), .mono-all input[type="checkbox"]:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+input[type="checkbox"].mono:disabled, .mono-all input[type="checkbox"]:disabled { cursor: not-allowed; }

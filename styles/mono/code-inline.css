@@ -1,4 +1,4 @@
 :not(pre) > code.mono, .mono-all :not(pre) > code {
-  font-family: inherit; font-size: .875em; border: 1px solid var(--mono-main);
+  font-family: var(--mono-typewriter); font-size: .875em; border: 1px dashed var(--mono-main);
   padding: .12em .35em; box-decoration-break: clone; -webkit-box-decoration-break: clone; overflow-wrap: anywhere;
 }

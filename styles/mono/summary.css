@@ -1,3 +1,7 @@
-summary.mono, .mono-all summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 600; list-style: none; cursor: pointer; }
+summary.mono, .mono-all summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 600; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 summary.mono::-webkit-details-marker, .mono-all summary::-webkit-details-marker { display: none; }
-summary.mono::after, .mono-all summary::after { content: ""; flex: 0 0 1rem; width: 1rem; height: 1rem; background: linear-gradient(var(--mono-main),var(--mono-main)) center / 100% 2px no-repeat, linear-gradient(var(--mono-main),var(--mono-main)) center / 2px 100% no-repeat; }
+summary.mono::after, .mono-all summary::after { content: ""; flex: 0 0 1rem; width: 1rem; height: 1rem; background: linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat; }
+
+summary.mono:hover, .mono-all summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+summary.mono:active, .mono-all summary:active { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: .25em; }
+summary.mono:active::after, .mono-all summary:active::after { scale: .8; }

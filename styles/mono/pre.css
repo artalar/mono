@@ -1,2 +1,2 @@
-pre.mono, .mono-all pre { margin: 1.5rem 0; padding: 1.5rem; border: 1px solid var(--mono-main); border-left-width: 4px; overflow-x: auto; font: inherit; font-size: .85rem; line-height: 1.8; tab-size: 2; }
+pre.mono, .mono-all pre { margin: 1.5rem 0; padding: 1.5rem; border: 1px dashed var(--mono-main); overflow-x: auto; font: .85rem/1.8 var(--mono-typewriter); tab-size: 2; }
 pre.mono code, .mono-all pre code { font: inherit; }

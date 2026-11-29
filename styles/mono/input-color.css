@@ -2,3 +2,8 @@ input[type="color"].mono, .mono-all input[type="color"] { appearance: none; -web
 input[type="color"].mono::-webkit-color-swatch-wrapper, .mono-all input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 input[type="color"].mono::-webkit-color-swatch, .mono-all input[type="color"]::-webkit-color-swatch { border: 0; }
 input[type="color"].mono::-moz-color-swatch, .mono-all input[type="color"]::-moz-color-swatch { border: 0; }
+
+input[type="color"].mono:hover:not(:disabled), .mono-all input[type="color"]:hover:not(:disabled) { box-shadow: 2px 2px 0 var(--mono-main); }
+
+input[type="color"].mono:active:not(:disabled), .mono-all input[type="color"]:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+input[type="color"].mono:disabled, .mono-all input[type="color"]:disabled { cursor: not-allowed; }

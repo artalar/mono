@@ -1,8 +1,14 @@
-:root { --mono-main: #111111; --mono-back: #eeeeee; }
+:root {
+  --mono-main: #111111;
+  --mono-back: #eeeeee;
+  --mono-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono-serif: Baskerville, Georgia, "Times New Roman", serif;
+  --mono-typewriter: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
 .mono-all, .mono {
   color: var(--mono-main);
   background: var(--mono-back);
-  font-family: "Roboto Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: var(--mono-sans);
   font-size: 1rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -31,65 +37,75 @@ footer.mono, .mono-all footer { margin-top: 4rem; padding: 1.5rem 0; border-top:
   main.mono, .mono-all main { padding: 1.25rem; }
 }
 
-blockquote.mono, .mono-all blockquote { position: relative; margin: 1.5rem 0; padding: .25rem 0 .25rem 1.5rem; border-left: 3px solid var(--mono-main); }
-blockquote.mono p, .mono-all blockquote p { margin: .5rem 0; font-size: 1.15em; letter-spacing: -.03em; }
-blockquote.mono cite, .mono-all blockquote cite { display: block; margin-top: 1rem; font-size: .75rem; font-style: normal; }
+blockquote.mono, .mono-all blockquote { font-family: var(--mono-sans); font-style: normal; font-weight: 700; position: relative; margin: 1.5rem 0; padding: .25rem 0 .25rem 1.5rem; border-left: 6px solid var(--mono-main); }
+blockquote.mono p, .mono-all blockquote p { margin: .5rem 0; font-size: 1.55em; line-height: 1.15; letter-spacing: -.04em; }
+blockquote.mono cite, .mono-all blockquote cite { display: block; margin-top: 1rem; font: normal .75rem/1.5 var(--mono-typewriter); }
 
 button.mono, .mono-all button {
   position: relative; display: inline-flex; justify-content: center; align-items: center;
-  gap: .75rem; min-height: 2.75rem; padding: .55rem 1.15rem;
-  border: 1px solid var(--mono-main); border-radius: 0;
+  gap: .75rem; min-height: 3rem; padding: .55rem 1.15rem;
+  border: 2px solid var(--mono-main); border-radius: 0;
   color: var(--mono-main); background: var(--mono-back); font: inherit; font-weight: 600;
-  box-shadow: 3px 3px 0 var(--mono-main); cursor: pointer;
+  box-shadow: 4px 4px 0 var(--mono-main); cursor: pointer;
   transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease, color 120ms ease;
 }
 button.mono + button.mono, .mono-all button + button { margin-left: .65rem; }
 button.mono:hover:not(:disabled), .mono-all button:hover:not(:disabled) {
-  color: var(--mono-back); background: var(--mono-main); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--mono-main);
+  color: var(--mono-back); background: var(--mono-main); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--mono-main);
 }
-button.mono:active:not(:disabled), .mono-all button:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+button.mono:active:not(:disabled), .mono-all button:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { button.mono, .mono-all button { transition: none; } }
 
 :not(pre) > code.mono, .mono-all :not(pre) > code {
-  font-family: inherit; font-size: .875em; border: 1px solid var(--mono-main);
+  font-family: var(--mono-typewriter); font-size: .875em; border: 1px dashed var(--mono-main);
   padding: .12em .35em; box-decoration-break: clone; -webkit-box-decoration-break: clone; overflow-wrap: anywhere;
 }
 
-details.mono, .mono-all details { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid var(--mono-main); }
-details[open].mono > summary, .mono-all details[open] > summary { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--mono-main); }
+details.mono, .mono-all details { margin: 1rem 0; padding: 1.25rem 0; border-top: 2px solid var(--mono-main); border-bottom: 1px solid var(--mono-main); }
 details[open].mono > summary::after, .mono-all details[open] > summary::after { transform: rotate(45deg); }
+details.mono > :not(summary), .mono-all details > :not(summary) { margin-top: 1rem; }
 
 :is(h1, h2, h3, h4, h5, h6).mono, .mono-all :is(h1, h2, h3, h4, h5, h6) {
-  line-height: 1.15; letter-spacing: -.055em; font-weight: 700; text-wrap: balance;
+  font-family: var(--mono-sans); line-height: 1.07; letter-spacing: -.05em; font-weight: 700; text-wrap: balance;
   margin: 2.5rem 0 1rem;
 }
-h1.mono, .mono-all h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
-h2.mono, .mono-all h2 { font-size: 2rem; border-top: 2px solid var(--mono-main); padding-top: .75rem; }
+h1.mono, .mono-all h1 { font-size: clamp(3rem, 7vw, 6.25rem); }
+h2.mono, .mono-all h2 { font-size: 2rem; border-top: 3px solid var(--mono-main); padding-top: .75rem; }
 h3.mono, .mono-all h3 { font-size: 1.5rem; }
 h4.mono, .mono-all h4 { font-size: 1.125rem; letter-spacing: -.025em; }
 
 input[type="checkbox"].mono, .mono-all input[type="checkbox"] {
   appearance: none; -webkit-appearance: none; position: relative; display: inline-block;
   width: 1.25rem; height: 1.25rem; margin: 0 .55rem 0 0; vertical-align: -.25em;
-  border: 1px solid var(--mono-main); border-radius: 0;
+  border: 2px solid var(--mono-main); border-radius: 0;
   background: var(--mono-back); cursor: pointer;
 }
 input[type="checkbox"].mono::before, .mono-all input[type="checkbox"]::before {
-  content: ""; position: absolute; inset: 3px; border-radius: 0;
-  background: var(--mono-main); transform: scale(0);
+  content: ""; position: absolute; width: 5px; height: 9px; left: 5px; top: 1px; border: solid var(--mono-back); border-width: 0 2px 2px 0;
+  background: transparent; transform: rotate(45deg) scale(0);
 }
-input[type="checkbox"].mono:checked::before, .mono-all input[type="checkbox"]:checked::before { transform: scale(1); }
+input[type="checkbox"].mono:checked::before, .mono-all input[type="checkbox"]:checked::before { transform: rotate(45deg) scale(1); }
 input[type="checkbox"].mono:hover:not(:disabled), .mono-all input[type="checkbox"]:hover:not(:disabled) { box-shadow: 2px 2px 0 var(--mono-main); }
+
+input[type="checkbox"].mono:checked, .mono-all input[type="checkbox"]:checked { background: var(--mono-main); }
+
+input[type="checkbox"].mono:active:not(:disabled), .mono-all input[type="checkbox"]:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+input[type="checkbox"].mono:disabled, .mono-all input[type="checkbox"]:disabled { cursor: not-allowed; }
 
 input[type="color"].mono, .mono-all input[type="color"] { appearance: none; -webkit-appearance: none; width: 2.75rem; height: 2.75rem; padding: 4px; border: 1px solid var(--mono-main); border-radius: 0; background: var(--mono-back); cursor: pointer; }
 input[type="color"].mono::-webkit-color-swatch-wrapper, .mono-all input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 input[type="color"].mono::-webkit-color-swatch, .mono-all input[type="color"]::-webkit-color-swatch { border: 0; }
 input[type="color"].mono::-moz-color-swatch, .mono-all input[type="color"]::-moz-color-swatch { border: 0; }
 
+input[type="color"].mono:hover:not(:disabled), .mono-all input[type="color"]:hover:not(:disabled) { box-shadow: 2px 2px 0 var(--mono-main); }
+
+input[type="color"].mono:active:not(:disabled), .mono-all input[type="color"]:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+input[type="color"].mono:disabled, .mono-all input[type="color"]:disabled { cursor: not-allowed; }
+
 input[type="radio"].mono, .mono-all input[type="radio"] {
   appearance: none; -webkit-appearance: none; position: relative; display: inline-block;
   width: 1.25rem; height: 1.25rem; margin: 0 .55rem 0 0; vertical-align: -.25em;
-  border: 1px solid var(--mono-main); border-radius: 50%;
+  border: 2px solid var(--mono-main); border-radius: 50%;
   background: var(--mono-back); cursor: pointer;
 }
 input[type="radio"].mono::before, .mono-all input[type="radio"]::before {
@@ -99,30 +115,72 @@ input[type="radio"].mono::before, .mono-all input[type="radio"]::before {
 input[type="radio"].mono:checked::before, .mono-all input[type="radio"]:checked::before { transform: scale(1); }
 input[type="radio"].mono:hover:not(:disabled), .mono-all input[type="radio"]:hover:not(:disabled) { box-shadow: 2px 2px 0 var(--mono-main); }
 
+input[type="radio"].mono:active:not(:disabled), .mono-all input[type="radio"]:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+input[type="radio"].mono:disabled, .mono-all input[type="radio"]:disabled { cursor: not-allowed; }
+
 input[type="range"].mono, .mono-all input[type="range"] { appearance: none; -webkit-appearance: none; display: inline-block; background: transparent; width: 20rem; max-width: 100%; height: 2.75rem; margin: 0; cursor: pointer; }
 input[type="range"].mono::-webkit-slider-runnable-track, .mono-all input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: var(--mono-main); }
 input[type="range"].mono::-moz-range-track, .mono-all input[type="range"]::-moz-range-track { height: 2px; background: var(--mono-main); }
-input[type="range"].mono::-webkit-slider-thumb, .mono-all input[type="range"]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 1rem; height: 1.5rem; margin-top: calc(1px - .75rem); border: 1px solid var(--mono-main); border-radius: 0; background: var(--mono-back); box-shadow: 3px 3px 0 var(--mono-main); }
-input[type="range"].mono::-moz-range-thumb, .mono-all input[type="range"]::-moz-range-thumb { width: 1rem; height: 1.5rem; border: 1px solid var(--mono-main); border-radius: 0; background: var(--mono-back); box-shadow: 3px 3px 0 var(--mono-main); }
+input[type="range"].mono::-webkit-slider-thumb, .mono-all input[type="range"]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 1.25rem; height: 1.5rem; margin-top: calc(1px - .75rem); border: 2px solid var(--mono-main); border-radius: 0; background: var(--mono-back); box-shadow: 4px 4px 0 var(--mono-main); transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease; }
+input[type="range"].mono::-moz-range-thumb, .mono-all input[type="range"]::-moz-range-thumb { width: 1.25rem; height: 1.5rem; border: 2px solid var(--mono-main); border-radius: 0; background: var(--mono-back); box-shadow: 4px 4px 0 var(--mono-main); transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease; }
+
+input[type="range"].mono:hover:not(:disabled)::-webkit-slider-thumb, .mono-all input[type="range"]:hover:not(:disabled)::-webkit-slider-thumb { background: var(--mono-main); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--mono-main); }
+
+input[type="range"].mono:focus-visible::-webkit-slider-thumb, .mono-all input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--mono-main); outline-offset: 5px; }
+
+input[type="range"].mono:active:not(:disabled)::-webkit-slider-thumb, .mono-all input[type="range"]:active:not(:disabled)::-webkit-slider-thumb { background: var(--mono-main); transform: translate(4px, 4px); box-shadow: none; }
+
+input[type="range"].mono:hover:not(:disabled)::-moz-range-thumb, .mono-all input[type="range"]:hover:not(:disabled)::-moz-range-thumb { background: var(--mono-main); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--mono-main); }
+
+input[type="range"].mono:focus-visible::-moz-range-thumb, .mono-all input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--mono-main); outline-offset: 5px; }
+
+input[type="range"].mono:active:not(:disabled)::-moz-range-thumb, .mono-all input[type="range"]:active:not(:disabled)::-moz-range-thumb { background: var(--mono-main); transform: translate(4px, 4px); box-shadow: none; }
+
+input[type="range"].mono:disabled, .mono-all input[type="range"]:disabled { cursor: not-allowed; }
+
+/* The thumb follows the button’s raised, hover, and pressed treatment.
+   Draw keyboard focus on the thumb instead of around the entire track. */
+input[type="range"].mono:focus-visible, .mono-all input[type="range"]:focus-visible { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  input[type="range"].mono::-webkit-slider-thumb, .mono-all input[type="range"]::-webkit-slider-thumb { transition: none; }
+  input[type="range"].mono::-moz-range-thumb, .mono-all input[type="range"]::-moz-range-thumb { transition: none; }
+}
 
 fieldset.mono, .mono-all fieldset { min-width: 0; margin: 1rem 0; padding: 1.25rem; border: 1px solid var(--mono-main); }
 
 legend.mono, .mono-all legend { padding: 0 .5rem; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 
-li.mono, .mono-all li { padding-left: .35rem; }
-li.mono + li.mono, .mono-all li + li { margin-top: .65rem; }
-ul.mono > li, .mono-all ul > li { list-style-type: square; }
+li.mono, .mono-all li { padding: .25rem 0 .25rem .6rem; }
+li.mono + li.mono, .mono-all li + li { margin-top: .6rem; }
+li.mono::marker, .mono-all li::marker { color: var(--mono-main); font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Keep native list semantics and ordered numbering; draw unordered markers
+   with the theme's two colors rather than a font-dependent symbol. */
+ul.mono > li, ul > li.mono, .mono-all ul > li { position: relative; }
+ul.mono > li::marker, ul > li.mono::marker, .mono-all ul > li::marker { content: ' '; }
+ul.mono > li::before, ul > li.mono::before, .mono-all ul > li::before {
+  content: ''; position: absolute; inset-inline-start: -1.2em;
+  top: .25rem; margin-top: .45em; width: .8em; height: .8em;
+  background: repeating-linear-gradient(135deg, var(--mono-main) 0 .13em, var(--mono-back) .13em .26em);
+}
+@media (forced-colors: active) {
+  ul.mono > li::before, ul > li.mono::before, .mono-all ul > li::before { background: CanvasText; }
+}
 
 p.mono, .mono-all p { margin: 0 0 1.25rem; }
 
-pre.mono, .mono-all pre { margin: 1.5rem 0; padding: 1.5rem; border: 1px solid var(--mono-main); border-left-width: 4px; overflow-x: auto; font: inherit; font-size: .85rem; line-height: 1.8; tab-size: 2; }
+pre.mono, .mono-all pre { margin: 1.5rem 0; padding: 1.5rem; border: 1px dashed var(--mono-main); overflow-x: auto; font: .85rem/1.8 var(--mono-typewriter); tab-size: 2; }
 pre.mono code, .mono-all pre code { font: inherit; }
 
 strong.mono, .mono-all strong { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2em; }
 
-summary.mono, .mono-all summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 600; list-style: none; cursor: pointer; }
+summary.mono, .mono-all summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 600; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 summary.mono::-webkit-details-marker, .mono-all summary::-webkit-details-marker { display: none; }
-summary.mono::after, .mono-all summary::after { content: ""; flex: 0 0 1rem; width: 1rem; height: 1rem; background: linear-gradient(var(--mono-main),var(--mono-main)) center / 100% 2px no-repeat, linear-gradient(var(--mono-main),var(--mono-main)) center / 2px 100% no-repeat; }
+summary.mono::after, .mono-all summary::after { content: ""; flex: 0 0 1rem; width: 1rem; height: 1rem; background: linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat; }
+
+summary.mono:hover, .mono-all summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+summary.mono:active, .mono-all summary:active { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: .25em; }
+summary.mono:active::after, .mono-all summary:active::after { scale: .8; }
 
 table.mono, .mono-all table { display: block; width: max-content; min-width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: left; }
 
@@ -130,4 +188,6 @@ table.mono, .mono-all table { display: block; width: max-content; min-width: 100
 th.mono, .mono-all th { font-weight: 600; }
 .mono-all thead th, thead.mono th { color: var(--mono-back); background: var(--mono-main); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
 
-ul.mono, ol.mono, .mono-all :is(ul, ol) { padding-left: 1.25rem; }
+ul.mono, ol.mono, .mono-all :is(ul, ol) { padding-left: 2rem; }
+ol.mono, .mono-all ol { list-style-type: decimal-leading-zero; }
+.mono-all li > :is(ul, ol), li.mono > :is(ul, ol) { margin-top: .75rem; margin-bottom: 0; }
