@@ -14,7 +14,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test:unit": "node --test tests/*.test.js",
-    "test:states": "node --test tests/browser/*.test.js"
+    "test:states": "node --test tests/browser/*.test.js",
+    "build": "npm run build:css && vite build"
   },
   "devDependencies": {
     "vite": "^8.4.0",

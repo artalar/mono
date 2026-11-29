@@ -15,6 +15,14 @@ if (process.env.GITPOD_WORKSPACE_CONTEXT) {
 }
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(import.meta.dirname, "index.html"),
+        notFound: path.resolve(import.meta.dirname, "404.html")
+      }
+    }
+  },
   server: {
     hmr,
     port
