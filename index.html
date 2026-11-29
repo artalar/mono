@@ -31,12 +31,15 @@
           <p><b>02</b> Two colors. Any character.</p>
           <p><b>03</b> Form before decoration.</p>
         </section>
-        <section id="palette" aria-label="Theme playground">
-          <div><b>Make it yours.</b><small>Two colors. A different point of view.</small></div>
-          <label><input id="colorpicker-back" type="color" aria-label="Background color" /><span>Paper</span></label>
-          <label><input id="colorpicker-main" type="color" aria-label="Foreground color" /><span>Ink</span></label>
-          <label><input id="colorpicker-sync" type="checkbox" title="sync colors" checked />sync</label>
-          <div><button id="colormix">mix <span aria-hidden="true">↗</span></button><button id="colorinvert">invert <span aria-hidden="true">⇄</span></button><button id="colorreset">reset</button></div>
+        <section id="palette" aria-labelledby="palette-title">
+          <header><span>MAKE IT YOURS / LIVE PLAYGROUND</span><h2 id="palette-title">Only two colors.<br />Your character.</h2><p>Change the palette.<br />Watch the whole page respond.</p></header>
+          <div id="palette-presets" role="group" aria-label="Generated palettes"></div>
+          <div id="palette-controls">
+            <label><input id="colorpicker-main" type="color" aria-label="Foreground color" value="#111111" /><span>Ink<output id="ink-value" for="colorpicker-main">#111111</output></span></label>
+            <label><input id="colorpicker-back" type="color" aria-label="Background color" value="#eeeeee" /><span>Paper<output id="paper-value" for="colorpicker-back">#eeeeee</output></span></label>
+            <label id="palette-sync"><input id="colorpicker-sync" type="checkbox" checked />Auto contrast</label>
+            <div id="palette-actions"><button id="colormix" type="button">Surprise me <span aria-hidden="true">↗</span></button><button id="colorinvert" type="button">invert <span aria-hidden="true">⇄</span></button><button id="colorreset" type="button">reset</button></div>
+          </div>
         </section>
         <div id="catalog-heading"><h2 id="components">The elements</h2><span>01—15 / NATIVE BY DESIGN</span></div>
         <div id="catalog">

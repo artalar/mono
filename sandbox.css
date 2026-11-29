@@ -25,13 +25,33 @@ html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
 #principles p { margin: 0; padding: 1.25rem 1.5rem; display: flex; align-items: baseline; gap: 1rem; font-size: .9rem; }
 #principles p + p { border-left: 1px solid; }
 #principles b { font: 800 2rem/1 Arial, sans-serif; letter-spacing: -.06em; }
-#palette { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding: 2rem 0; border-bottom: 1px solid; }
-#palette > div:first-child { margin-right: auto; }
-#palette b { font-size: 1.1rem; letter-spacing: -.035em; }
-#palette small { display: block; font-size: .8rem; margin-top: .25rem; }
-#palette label { display: flex; align-items: center; gap: .5rem; font-size: .75rem; }
-#palette input[type='checkbox'] { margin: 0; }
-#palette button { font-size: .75rem; min-height: 2.75rem; padding: .5rem .85rem; }
+#palette { display: grid; grid-template-columns: 1fr 1.8fr; gap: 2rem 3rem; margin-top: 3rem; padding: clamp(1.25rem, 3vw, 3rem); border: 3px solid; box-shadow: 8px 8px 0 var(--mono-main); }
+#palette > header > span { font: .65rem/1.5 var(--mono-typewriter); letter-spacing: .06em; }
+#palette h2 { margin: 1.5rem 0 1rem; padding: 0; border: 0; font-size: clamp(2.5rem, 4vw, 4.5rem); line-height: .98; }
+#palette header p { margin: 0; font-size: 1rem; line-height: 1.5; }
+#palette-presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-self: center; }
+#palette-presets button { display: block; min-width: 0; padding: 0; text-align: left; font-size: .75rem; }
+#palette-presets button + button { margin-left: 0; }
+#palette-presets button > span { display: flex; align-items: center; justify-content: center; position: relative; aspect-ratio: .8; color: var(--preset-ink); background: var(--preset-paper); font: 700 clamp(2rem, 4vw, 4rem)/1 var(--mono-sans); letter-spacing: -.08em; border-bottom: 2px solid var(--mono-main); }
+#palette-presets button > span > span { position: absolute; right: .5rem; top: .5rem; font: 1rem/1 var(--mono-typewriter); letter-spacing: 0; }
+#palette-presets b { display: block; padding: .75rem .5rem; font-size: .75rem; }
+#palette-presets button[aria-pressed='true'] { outline: 2px dashed var(--mono-main); outline-offset: 6px; }
+#palette-controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid; }
+#palette-controls label { display: flex; align-items: center; gap: .75rem; font-size: .85rem; font-weight: 600; }
+#palette-controls input[type='color'] { width: 3.5rem; height: 3.5rem; border-width: 2px; }
+#palette-controls output { display: block; font: .7rem/1.5 var(--mono-typewriter); margin-top: .25rem; }
+#palette-controls input[type='checkbox'] { margin: 0; }
+#palette-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-left: auto; }
+#palette-actions button { font-size: .8rem; }
+#palette-actions button + button { margin-left: 0; }
+#colormix { background: var(--mono-main); color: var(--mono-back); }
+#colormix:hover { background: var(--mono-back); color: var(--mono-main); }
+#palette-actions :is(#colorinvert, #colorreset) { box-shadow: none; border-color: transparent; text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 1050px) {
+  #palette { grid-template-columns: 1fr; }
+  #palette-presets button > span { aspect-ratio: 1.2; font-size: clamp(2rem, 7vw, 4rem); }
+  #palette-actions { margin-left: 0; }
+}
 #catalog-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; padding: 5rem 0 2rem; }
 #catalog-heading h2 { border: 0; padding: 0; margin: 0; font-size: clamp(2.5rem, 6vw, 6rem); }
 #catalog-heading > span { font-size: .65rem; letter-spacing: .06em; padding-bottom: .4rem; }
@@ -102,8 +122,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
   #principles { grid-template-columns: 1fr; }
   #principles p + p { border-left: 0; border-top: 1px solid; }
   #principles b { min-width: 2ch; }
-  #palette { gap: 1rem; }
-  #palette > div { flex-basis: 100%; }
+  #palette { gap: 2rem; box-shadow: 5px 5px 0 var(--mono-main); margin-right: 5px; }
+  #palette-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  #palette-controls { gap: 1.25rem; }
+  #palette-sync { flex-basis: 100%; }
+  #palette-actions { gap: .5rem; }
   #catalog-heading { align-items: start; flex-direction: column; padding-top: 3rem; }
   #catalog { grid-template-columns: 1fr; }
   #catalog > section { padding: 1.5rem; }
