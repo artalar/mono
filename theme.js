@@ -1,6 +1,39 @@
 import { colord } from "colord";
 import { contrast } from "./contrast.js";
 
+// Mix different paper treatments and independent ink hues, rather than
+// always tinting/shading the same hue in a fixed light/dark order.
+export function generatePalettes() {
+  const startingHue = Math.random() * 360;
+  const treatments = [
+    { saturation: [45, 95], lightness: [12, 27] },
+    { saturation: [65, 100], lightness: [40, 65] },
+    { saturation: [25, 75], lightness: [72, 87] },
+    { saturation: [10, 45], lightness: [90, 97] }
+  ];
+  const sample = ([min, max]) => min + Math.random() * (max - min);
+  const palettes = treatments.map((treatment, index) => {
+    const hue = (startingHue + index * 90 + Math.random() * 60) % 360;
+    const paper = colord(colord({ h: hue, s: sample(treatment.saturation), l: sample(treatment.lightness) }).toHex());
+    const lightInk = !colord('#000').isReadable(paper);
+    let ink = colord({
+      h: (hue + 60 + Math.random() * 240) % 360,
+      s: 15 + Math.random() * 85,
+      l: lightInk ? 86 + Math.random() * 10 : 5 + Math.random() * 18
+    });
+    for (let attempt = 0; attempt < 12 && !colord(ink.toHex()).isReadable(paper); attempt++) {
+      ink = lightInk ? ink.lighten(.04) : ink.darken(.04);
+    }
+    if (!colord(ink.toHex()).isReadable(paper)) ink = contrast(paper);
+    return { ink: ink.toHex(), paper: paper.toHex() };
+  });
+  for (let index = palettes.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [palettes[index], palettes[other]] = [palettes[other], palettes[index]];
+  }
+  return palettes;
+}
+
 // Scope the playground to its specimen so Storybook can mount it repeatedly.
 export function initializeTheme(root) {
   const mainPicker = root.querySelector('#colorpicker-main');
@@ -9,16 +42,7 @@ export function initializeTheme(root) {
 
   const presets = root.querySelector('#palette-presets');
   if (presets) {
-    const startingHue = Math.random() * 360;
-    const buttons = Array.from({ length: 4 }, (_, index) => {
-      // Separate hue bands guarantee four distinct directions on every load.
-      const color = colord({
-        h: (startingHue + index * 90 + Math.random() * 30) % 360,
-        s: 35 + Math.random() * 45,
-        l: index % 2 === 0 ? 15 + Math.random() * 15 : 75 + Math.random() * 15
-      });
-      const ink = color.toHex();
-      const paper = contrast(color).toHex();
+    const buttons = generatePalettes().map(({ ink, paper }, index) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.ink = ink;
